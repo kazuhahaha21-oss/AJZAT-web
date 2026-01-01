@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sáng Tác Truyện Plus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+            },
+            colors: {
+              slate: {
+                850: '#1e293b', 
+                900: '#0f172a', // Deep navy similar to screenshot
+                950: '#020617', // Darker background
+              },
+              indigo: {
+                600: '#2563eb', // Brighter blue for primary buttons
+                700: '#1d4ed8',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-in-out',
+              'slide-in': 'slideIn 0.3s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideIn: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #020617; /* slate-950 */
+        color: #e2e8f0; /* slate-200 */
+        font-family: 'Inter', sans-serif;
+      }
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155; 
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569; 
+      }
+      .font-serif {
+        font-family: 'Merriweather', serif;
+      }
+      
+      /* AGGRESSIVE VERCEL TOOLBAR HIDING */
+      #vercel-toolbar, 
+      .vercel-toolbar, 
+      vercel-live-feedback,
+      [data-testid="vercel-toolbar"],
+      [class*="vercel-toolbar"],
+      #vercel-visual-editing {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        visibility: hidden !important;
+        z-index: -9999 !important;
+        height: 0 !important;
+        width: 0 !important;
+        position: absolute !important;
+        top: -9999px !important;
+      }
+    </style>
+    <script>
+      // MutationObserver to remove Vercel Toolbar from DOM if injected
+      (function() {
+        const removeVercelElements = () => {
+          const selectors = [
+            '#vercel-toolbar', 
+            '.vercel-toolbar', 
+            'vercel-live-feedback', 
+            '[data-testid="vercel-toolbar"]',
+            'div[class*="vercel-toolbar"]'
+          ];
+          selectors.forEach(selector => {
+            document.querySelectorAll(selector).forEach(el => el.remove());
+          });
+          
+          // Specifically targeting the shadow root host if possible or known wrapper
+          const toolbarHost = document.getElementsByTagName('vercel-live-feedback')[0];
+          if (toolbarHost) toolbarHost.remove();
+        };
+
+        const observer = new MutationObserver((mutations) => {
+          removeVercelElements();
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true
+        });
+
+        window.addEventListener('load', removeVercelElements);
+        window.addEventListener('DOMContentLoaded', removeVercelElements);
+        setTimeout(removeVercelElements, 500);
+        setTimeout(removeVercelElements, 2000);
+      })();
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "uuid": "https://esm.sh/uuid@^13.0.0",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
